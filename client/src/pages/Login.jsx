@@ -8,55 +8,104 @@ function Login() {
         const { name, value } = e.target
         setFormData({ ...formData, [name]: value })
     }
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault()
         if (!formData.email || !formData.password) {
             setStatus('❌ Please fill all fields.')
             return
         }
-        console.log('User logged in:', formData)
-        localStorage.setItem('user', JSON.stringify(formData)) 
-        setStatus('✅ Login successful! Redirecting...')
-        setTimeout(() => navigate('/'), 1500)
+        4
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            const data = await res.json()
+            if (data.success) {
+                localStorage.setItem('token', data.token)
+                localStorage.setItem('user', JSON.stringify(data.user))
+                setStatus('✅ Login successful! Redirecting...')
+                setTimeout(() => navigate('/profile'), 1500)
+            } else {
+                setStatus('❌ ' + data.message)
+            }
+        } catch (err) {
+            setStatus('❌ Server error')
+        }
     }
     return (
-        <div className="page">
-            <h2>Login</h2>
-            <form onSubmit={handleSubmit} style={styles.form}>
-                <label>Email</label>
-                <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    style={styles.input}
-                />
-                <label>Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="Enter your password"
-                    style={styles.input}
-                />
-                <button type="submit" style={styles.button}>Login</button>
-            </form>
-            {status && <p style={styles.status}>{status}</p>}
+        <div className="row">
+            <div className="col"></div>
+            <div className='col pt-5' style={styles.box}>
+                <h2 className='pt-3 d-flex justify-content-center ' style={styles.heading}>Login</h2>
+                <form className='pt-5 mt-5' onSubmit={handleSubmit} style={styles.form}>
+                    <label style={styles.label}>Email</label>
+                    <input
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="Enter your email"
+                        style={styles.input}
+                    />
+                    <label style={styles.label}>Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="Enter your password"
+                        style={styles.input}
+                    />
+                    <button type="submit" style={styles.button}>Login</button>
+                </form>
+                {status && <p style={styles.status}>{status}</p>}
+            </div>
+            <div className="col"></div>
         </div>
     )
 }
 const styles = {
-    form: {
-        display: 'flex', flexDirection: 'column', gap: '10px', maxWidth:
-            '400px'
+    box: {
+        borderRadius: '8px',
+        border: '1px solid #ccc',
+        paddingLeft: '80px',
+        paddingBottom: '40px',
+        background: '#f5f5f5'
+
     },
-    input: { padding: '8px', borderRadius: '4px', border: '1px solid #ccc' },
+    form: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
+        maxWidth: '400px',
+        borderRadius: '8px',
+        paddingBottom: '40px',
+        padding: '40px'
+        // paddingLeft: '80px'
+    },
+    heading: {
+        paddingRight: '60px'
+    },
+    label: {
+        fontWeight: 'bold',
+    },
+    input: {
+        padding: '8px',
+        borderRadius: '4px',
+        border: '1px solid #ccc'
+    },
     button: {
-        background: '#333', color: '#fff', padding: '10px', border: 'none',
+        background: '#333',
+        color: '#fff',
+        padding: '10px',
+        border: 'none',
         borderRadius: '4px'
     },
-    status: { marginTop: '10px', fontWeight: 'bold' }
+    status: {
+        marginTop: '10px',
+        fontWeight: 'bold'
+    }
 }
 export default Login

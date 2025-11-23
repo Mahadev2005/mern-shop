@@ -1,8 +1,4 @@
 import { useState } from 'react'
-import '../index.css'
-import 'bootstrap/dist/css/bootstrap.min.css';
-
-
 function Contact() {
     const [formData, setFormData] = useState({ name: '', email: '', message: '' })
     const [status, setStatus] = useState('')
@@ -13,38 +9,29 @@ function Contact() {
     const validateEmail = (email) => {
         return /\S+@\S+\.\S+/.test(email)
     }
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault()
         if (!formData.name || !formData.email || !formData.message) {
             setStatus('❌ Please fill in all fields.')
             return
         }
-        try {
-            const res = await fetch('/api/contact', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            })
-            const data = await res.json()
-            if (data.success) {
-                setStatus('Message sent successfully')
-                setFormData({ name: '', email: '', message: '' })
-            } else {
-                setStatus('❌ ' + data.message)
-            }
-        } catch (error) {
-            setStatus('❌ Server not reachable')
+        if (!validateEmail(formData.email)) {
+            setStatus('❌ Please enter a valid email address.')
+            return
         }
+        console.log('Form submitted:', formData)
+        setStatus('✅ Message sent successfully! (simulation)')
+        setFormData({ name: '', email: '', message: '' })
     }
     return (
-        <div className="row ">
+        <div className="row">
             <div className="col">
-
+                
             </div>
-            <div className="col  align-center pt-5 page">
-                <h2 className='text-center'>Contact Us</h2>
-                <p className='text-center'>We’d love to hear from you! Please fill out the form below.</p>
-                <div className='p-5'>
+            <div className="col">
+                <div className="page">
+                    <h2 className='mb-5 d-flex justify-content-center'>Send Us A Message</h2>
+                    <p style={styles.qoute}>Every message matters to us.</p>
                     <form onSubmit={handleSubmit} style={styles.form}>
                         <label style={styles.label}>Name</label>
                         <input
@@ -69,7 +56,7 @@ function Contact() {
                             name="message"
                             value={formData.message}
                             onChange={handleChange}
-                            placeholder="Your message"
+                            placeholder="What would you like to convey......"
                             rows="4"
                             style={styles.textarea}
                         ></textarea>
@@ -78,10 +65,6 @@ function Contact() {
                     {status && <p style={styles.status}>{status}</p>}
                 </div>
             </div>
-            <div className="col">
-
-            </div>
-
         </div>
     )
 }
@@ -112,6 +95,10 @@ const styles = {
         border: 'none',
         borderRadius: '4px',
         cursor: 'pointer',
+    },
+    qoute: {
+        paddingLeft: '28px',
+        fontSize: '18px',
     },
     status: {
         marginTop: '10px',
