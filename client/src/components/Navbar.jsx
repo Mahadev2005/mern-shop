@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 function Navbar() {
+    const user = JSON.parse(localStorage.getItem('user'))
     return (
         <nav style={styles.nav}>
             <h1 style={styles.logo}><Link to="/" className='text-decoration-none' style={{ color: "white" }}>CartVerse</Link></h1>
@@ -13,6 +14,8 @@ function Navbar() {
                 <Link to="/login" style={styles.link}>Login</Link>
                 <Link to="/profile" style={styles.link}>Profile</Link>
                 <Link to="/admin/login" style={styles.link}>Admin</Link>
+                <Link to="/cart" style={styles.link}>Cart</Link>
+                {user && <Link to="/orders" style={styles.link}>Orders</Link>}
             </div>
         </nav>
     )

@@ -9,6 +9,8 @@ import Profile from './pages/Profile'
 import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
 import AddProduct from './pages/AddProduct'
+import Cart from './pages/Cart'
+import Orders from './pages/Orders'
 
 
 function App() {
@@ -26,6 +28,8 @@ function App() {
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/add-product" element={<AddProduct />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/orders" element={<Orders />} />
         </Routes>
       </div>
     </Router>

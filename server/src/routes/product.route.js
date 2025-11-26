@@ -51,4 +51,14 @@ router.post('/add', verifyAdmin, upload.single('image'), async (req, res) => {
         res.status(500).json({ success: false, message: 'Server error' })
     }
 })
+// GET /api/products
+router.get('/', async (req, res) => {
+    try {
+        const products = await Product.find().sort({ createdAt: -1 })
+        res.json({ success: true, products })
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ success: false, message: 'Server error' })
+    }
+})
 export default router

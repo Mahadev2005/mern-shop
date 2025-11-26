@@ -6,7 +6,8 @@ import healthRouter from './routes/health.route.js'
 import contactRouter from './routes/contact.route.js'
 import authRouter from './routes/auth.route.js'
 import productRouter from './routes/product.route.js'
-
+import cartRouter from './routes/cart.route.js'
+import orderRouter from './routes/order.route.js'
 
 dotenv.config()
 connectDB()
@@ -19,6 +20,8 @@ app.use('/api', contactRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/products', productRouter)
 app.use('/uploads', express.static('uploads'))
+app.use('/api/cart', cartRouter)
+app.use('/api/orders', orderRouter)
 
 const PORT = process.env.PORT || 5000
 app.listen(PORT, () => {

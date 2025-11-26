@@ -38,21 +38,37 @@ function AdminDashboard() {
             <p><b>Name:</b> {admin.name}</p>
             <p><b>Email:</b> {admin.email}</p>
             <p><b>Role:</b> Admin</p>
-            <button onClick={handleLogout} style={styles.button}>Logout</button>
+            <Link to="/admin/add-product" style={{ color: 'blue', textDecoration: 'underline' }}>
+                <button style={styles.add}>Add Product</button>
+            </Link>
+            <button onClick={handleLogout} style={styles.logout}>Logout</button>
         </div>
     )
 }
-        <Link to="/admin/add-product" style={{ color: 'blue', textDecoration: 'underline' }}>Add Product</Link>
+
 
 const styles = {
-    button: {
+    logout: {
         backgroundColor: '#333',
         color: '#fff',
         padding: '10px',
         border: 'none',
         borderRadius: '4px',
         cursor: 'pointer',
+        marginTop: '15px',
+        marginLeft: '10px'
+    },
+    add: {
+        backgroundColor: '#1dd4f0ff',
+        color: '#fff',
+        padding: '10px',
+        border: 'none',
+        borderRadius: '4px',
+        cursor: 'pointer',
         marginTop: '15px'
-    }
+    },
+    // box: {
+    //     paddingBottom: '10px'
+    // }
 }
 export default AdminDashboard
