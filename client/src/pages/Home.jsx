@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from "react-router-dom";
 
 
+
 function Home() {
     const [products, setProducts] = useState([])
     const navigate = useNavigate()
@@ -44,8 +45,8 @@ function Home() {
     }, [])
     if (status) return <p>{status}</p>
     return (
-        <div className="page">
-            <h2>Products</h2>
+        <div className='' style={styles.homebg}>
+            <h2 style={styles.head} className='d-flex justify-content-center text-white'>These Are Our Products</h2>
             <div style={styles.grid}>
                 {products.map((p) => (
                     <div key={p._id} style={styles.card}>
@@ -67,17 +68,36 @@ function Home() {
     )
 }
 const styles = {
+    body: {
+        margin: '0px',
+        padding: '0px'
+    },
     grid: {
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
-        gap: '20px',
+        gap: '30px',
         marginTop: '20px'
+    },
+    homebg: {
+        backgroundColor: '#000000ff',
+        paddingBottom: '30px',
+        paddingLeft: '80px',
+        marginLeft: '-20px',
+        marginTop: '-20px',
+        marginRight: '-20px'
+        
+    },
+    head: {
+        paddingLeft: '0px',
+        paddingRight: '90px',
+        paddingTop: '90px',
+        paddingBottom: '40px',
     },
     card: {
         background: '#fff',
         borderRadius: '8px',
-        padding: '10px',
-        boxShadow: '0 0 5px rgba(0,0,0,0.1)',
+        padding: '30px',
+        boxShadow: '0 0 10px rgba(229, 221, 221, 0.74)',
         textAlign: 'center'
     },
     image: {

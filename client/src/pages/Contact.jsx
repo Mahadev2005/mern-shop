@@ -29,16 +29,16 @@ function Contact() {
                 <div style={styles.box1}>
                     <div className="row" style={styles.address}>
                         <p style={styles.label}>📍 Address :</p>
-                        <p>  123, Market Street, Bengaluru, </p>
-                        <p>Karnataka – 560001</p>
+                        <p style={styles.details}>  123, Market Street, Bengaluru, </p>
+                        <p style={styles.details}>Karnataka – 560001</p>
                     </div>
                     <div className="row" style={styles.phone}>
                         <p style={styles.label}>📞 Phone :</p>
-                        <p>+91 98765 43210</p>
+                        <p style={styles.details}>+91 98765 43210</p>
                     </div>
                     <div className="row" style={styles.email}>
                         <p style={styles.label}>📧 General Support :</p>
-                        <p>contactus@gmail.com</p>
+                        <p style={styles.details}>contactus@gmail.com</p>
                     </div>
                 </div>
             </div>
@@ -84,11 +84,11 @@ function Contact() {
 }
 const styles = {
     box1: {
-        border: '1px solid #67faffff',
+        border: '1px solid #000000ff',
         padding: '40px',
         paddingBottom: '62px',
         paddingTop: '80px',
-        backgroundColor: ' #67faffff'
+        backgroundColor: ' #000000ff'
 
     },
     box2: {
@@ -121,6 +121,10 @@ const styles = {
     },
     label: {
         fontWeight: 'bold',
+        color: 'white'
+    },
+    details: {
+        color: 'white'
     },
     input: {
         padding: '8px',
